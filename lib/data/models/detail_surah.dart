@@ -42,7 +42,7 @@ class Data {
     String deskripsi;
     Map<String, String> audioFull;
     List<Ayat> ayat;
-    SuratSebelumnya suratSebelumnya;
+    SuratSebelumnya? suratSebelumnya;
 
     Data({
         required this.nomor,
@@ -67,7 +67,9 @@ class Data {
         deskripsi: json["deskripsi"],
         audioFull: Map.from(json["audioFull"]).map((k, v) => MapEntry<String, String>(k, v)),
         ayat: List<Ayat>.from(json["ayat"].map((x) => Ayat.fromJson(x))),
-        suratSebelumnya: SuratSebelumnya.fromJson(json["suratSebelumnya"]),
+        suratSebelumnya: json["suratSebelumnya"] is Map<String, dynamic> 
+            ? SuratSebelumnya.fromJson(json["suratSebelumnya"]) 
+            : null,
     );
 
     Map<String, dynamic> toJson() => {
@@ -80,7 +82,7 @@ class Data {
         "deskripsi": deskripsi,
         "audioFull": Map.from(audioFull).map((k, v) => MapEntry<String, dynamic>(k, v)),
         "ayat": List<dynamic>.from(ayat.map((x) => x.toJson())),
-        "suratSebelumnya": suratSebelumnya.toJson(),
+        "suratSebelumnya": suratSebelumnya?.toJson(),
     };
 }
 

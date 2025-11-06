@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-// import 'package:quran_app/views/Home.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
