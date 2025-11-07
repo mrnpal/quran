@@ -15,7 +15,9 @@ class HomePage extends StatefulWidget {
   // [PENTING] Daftarkan kedua controller di sini.
   // Ini akan mendaftarkan mereka ke memori GetX
   final HomeController controller = Get.put(HomeController());
-  final HomeDashboardController dashboardController = Get.put(HomeDashboardController());
+  final HomeDashboardController dashboardController = Get.put(
+    HomeDashboardController(),
+  );
 
   HomePage({Key? key}) : super(key: key);
 
@@ -29,9 +31,9 @@ class _HomePageState extends State<HomePage> {
   // [FIX] Ini adalah daftar halaman/widget untuk tiap tab
   static final List<Widget> _widgetOptions = <Widget>[
     HomeDashboard(), // Tab 0 (Home)
-    QuranPage(),     // Tab 1 (Quran)
-    QiblaPage(),     // Tab 2 (Qibla)
-    // TasbihPage(),    // Tab 3 (Tasbih)
+    QuranPage(), // Tab 1 (Quran)
+    QiblaPage(), // Tab 2 (Qibla)
+    Center(child: Text("Tasbih Coming Soon")),
   ];
 
   void _onItemTapped(int index) {
@@ -46,10 +48,7 @@ class _HomePageState extends State<HomePage> {
       // [PENTING] Body-nya adalah widget yang sesuai tab
       // Kita pakai IndexedStack agar state tiap halaman (posisi scroll, dll)
       // tetap terjaga saat ganti tab
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _widgetOptions,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _widgetOptions),
 
       // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
@@ -73,7 +72,7 @@ class _HomePageState extends State<HomePage> {
         ],
         currentIndex: _selectedIndex,
         // [PENTING] Ini agar label & ikonnya tampil semua
-        type: BottomNavigationBarType.fixed, 
+        type: BottomNavigationBarType.fixed,
         selectedItemColor: Theme.of(context).primaryColor,
         unselectedItemColor: Colors.grey,
         onTap: _onItemTapped,
@@ -81,4 +80,3 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-

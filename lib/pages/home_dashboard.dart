@@ -11,7 +11,8 @@ class HomeDashboard extends StatelessWidget {
 
   // [BARU] Panggil controller
   // Gunakan Get.find() karena controllernya sudah di-Get.put() di home_page.dart
-  final HomeDashboardController controller = Get.find<HomeDashboardController>();
+  final HomeDashboardController controller =
+      Get.find<HomeDashboardController>();
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +41,10 @@ class HomeDashboard extends StatelessWidget {
   }
 
   // Widget untuk Header (Waktu, Tanggal, Lokasi)
-  Widget _buildHeader(BuildContext context, HomeDashboardController controller) {
+  Widget _buildHeader(
+    BuildContext context,
+    HomeDashboardController controller,
+  ) {
     return Container(
       height: 350, // Tinggi header
       width: double.infinity,
@@ -64,17 +68,14 @@ class HomeDashboard extends StatelessWidget {
         // [BARU] Tambahkan rounded corner di bawah header
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
       ),
-      
+
       child: Stack(
         children: [
           Positioned.fill(
             child: Opacity(
               opacity: 0.90,
               // [SESUAI KODE KAMU] Pakai Image.asset
-              child: Image.asset(
-                'assets/images/masjid.jpg',
-                fit: BoxFit.cover,
-              ),
+              child: Image.asset('assets/images/masjid.jpg', fit: BoxFit.cover),
             ),
           ),
           SafeArea(
@@ -85,14 +86,16 @@ class HomeDashboard extends StatelessWidget {
                 children: [
                   SizedBox(height: 20),
                   // [MODIFIKASI] Data Real-time dari Controller
-                  Obx(() => Text(
-                        controller.currentTime.value, // Data dari controller
-                        style: TextStyle(
-                          fontSize: 64,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF5B4A34), // Coklat tua
-                        ),
-                      )),
+                  Obx(
+                    () => Text(
+                      controller.currentTime.value, // Data dari controller
+                      style: TextStyle(
+                        fontSize: 64,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF5B4A34), // Coklat tua
+                      ),
+                    ),
+                  ),
                   SizedBox(height: 80),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -102,34 +105,54 @@ class HomeDashboard extends StatelessWidget {
                         children: [
                           Text(
                             "REMAINING TIME",
-                            style: TextStyle(fontSize: 12, color: Colors.black54),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.black54,
+                            ),
                           ),
                           // [MODIFIKASI] Data Real-time dari Controller
-                          Obx(() => Text(
-                                controller.remainingTime.value, // Data dari controller
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87),
-                              )),
+                          Obx(
+                            () => Text(
+                              controller
+                                  .remainingTime
+                                  .value, // Data dari controller
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           // [MODIFIKASI] Data Real-time dari Controller
-                          Obx(() => Text(
-                                controller.currentDate.value, // Data dari controller
-                                style: TextStyle(fontSize: 12, color: Colors.black54),
-                              )),
+                          Obx(
+                            () => Text(
+                              controller
+                                  .currentDate
+                                  .value, // Data dari controller
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.black54,
+                              ),
+                            ),
+                          ),
                           // [MODIFIKASI] Data Real-time dari Controller
-                          Obx(() => Text(
-                                controller.locationName.value, // Data dari controller
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.black87),
-                              )),
+                          Obx(
+                            () => Text(
+                              controller
+                                  .locationName
+                                  .value, // Data dari controller
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -143,28 +166,25 @@ class HomeDashboard extends StatelessWidget {
     );
   }
 
-
   // Widget untuk Grid Menu (Reminder, Memorize, dll)
   // [MODIFIKASI TOTAL] - Sekarang di dalam "Kotak"
+  // ————————————————
+  // HANYA BAGIAN MENU YANG BERUBAH
+  // ————————————————
+
   Widget _buildMenuGrid(BuildContext context) {
     return Padding(
-      // [BARU] Beri padding horizontal agar "kotak"-nya menjorok
       padding: const EdgeInsets.all(16),
       child: Container(
-        
-        // [BARU] Ini "Kotak" yang kamu minta
         padding: const EdgeInsets.all(16),
-        
         decoration: BoxDecoration(
-        
           color: Colors.amber[50],
-          borderRadius: BorderRadius.circular(20), // Bikin lebih rounded
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
-            // [BARU] Shadow/Bayangan yang halus
             BoxShadow(
-              color: Colors.black.withOpacity(0.05), // Warna shadow
-              blurRadius: 15, // Seberapa blur
-              offset: Offset(0, 5), // Posisi shadow (ke bawah)
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 15,
+              offset: Offset(0, 5),
             ),
           ],
         ),
@@ -172,52 +192,62 @@ class HomeDashboard extends StatelessWidget {
           crossAxisCount: 3,
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 16, // Jarak antar ikon (horizontal)
-          mainAxisSpacing: 16, // Jarak antar ikon (vertikal)
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
           children: [
-            // Panggil helper yang sudah dimodif
             _buildMenuIcon(context, Icons.alarm, "Reminder"),
             _buildMenuIcon(context, Icons.lightbulb_outline, "Memorize"),
             _buildMenuIcon(context, Icons.science_outlined, "Ruqiyah"),
             _buildMenuIcon(context, Icons.question_answer_outlined, "Dua Q&A"),
             _buildMenuIcon(context, Icons.book_outlined, "Books"),
-            _buildMenuIcon(context, Icons.card_giftcard, "Donate"),
+
+            // ✅ DIGANTI DARI DONATE → MUROJAAH
+            _buildMenuIcon(context, Icons.mic, "Murojaah"),
           ],
         ),
       ),
     );
   }
 
-  // Helper untuk 1 item menu
-  // [MODIFIKASI] - Desain ikon lebih modern
   Widget _buildMenuIcon(BuildContext context, IconData icon, String label) {
-    // Ambil warna utama dari theme
     final color = Theme.of(context).primaryColor;
 
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        // [BARU] Lingkaran background untuk ikon
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.1), // Warna transparan
-            shape: BoxShape.circle, // Bentuk lingkaran
+    return InkWell(
+      onTap: () {
+        if (label == "Memorize") {
+          Get.toNamed('/memorise');
+        }
+
+        // ✅ MENU BARU MUROJAAH
+        if (label == "Murojaah") {
+          Get.toNamed('/murojaah-room');
+        }
+      },
+      borderRadius: BorderRadius.circular(50),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 30, color: color),
           ),
-          child: Icon(icon, size: 30, color: color), // Ikon di dalam
-        ),
-        SizedBox(height: 10), // Jarak ikon ke teks
-        Text(
-          label,
-          style: TextStyle(fontSize: 14, color: Colors.black87),
-        ),
-      ],
+          SizedBox(height: 10),
+          Text(label, style: TextStyle(fontSize: 14, color: Colors.black87)),
+        ],
+      ),
     );
   }
 
   // Widget untuk Waktu Sholat (Horizontal)
   // [MODIFIKASI] - Rapikan padding dan style
-  Widget _buildPrayerTimes(BuildContext context, HomeDashboardController controller) {
+  Widget _buildPrayerTimes(
+    BuildContext context,
+    HomeDashboardController controller,
+  ) {
     // Daftar ikon untuk mapping
     final Map<String, IconData> prayerIcons = {
       'Fajr': Icons.wb_sunny_outlined,
@@ -254,7 +284,7 @@ class HomeDashboard extends StatelessWidget {
               if (controller.prayerTimes.isEmpty) {
                 return Center(child: Text("Data waktu sholat tidak ditemukan"));
               }
-              
+
               // Tampilkan data dari controller
               return ListView(
                 scrollDirection: Axis.horizontal,
@@ -266,7 +296,12 @@ class HomeDashboard extends StatelessWidget {
                   final icon = prayerIcons[name] ?? Icons.timer; // Ambil ikon
 
                   return _buildPrayerCard(
-                      context, name, time, icon, Color(0xFFFFF6E5));
+                    context,
+                    name,
+                    time,
+                    icon,
+                    Color(0xFFFFF6E5),
+                  );
                 }).toList(),
               );
             }),
@@ -279,7 +314,12 @@ class HomeDashboard extends StatelessWidget {
   // Helper untuk 1 card waktu sholat
   // [MODIFIKASI] - Rapikan card
   Widget _buildPrayerCard(
-      BuildContext context, String name, String time, IconData icon, Color color) {
+    BuildContext context,
+    String name,
+    String time,
+    IconData icon,
+    Color color,
+  ) {
     return Card(
       elevation: 0,
       color: color,
@@ -296,15 +336,17 @@ class HomeDashboard extends StatelessWidget {
           children: [
             Text(name, style: TextStyle(fontSize: 14, color: Colors.black54)),
             Icon(icon, size: 28, color: Color(0xFFE89F4B)), // Warna ikon
-            Text(time,
-                style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87)),
+            Text(
+              time,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 }
-
